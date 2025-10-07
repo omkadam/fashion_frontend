@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -5,9 +9,129 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #f9fafb;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-rose-gold hover:bg-opacity-90 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-500 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-gold focus:border-transparent transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-all duration-200;
+  }
+}
+
+/* Custom Calendar Styles */
+.calendar-container {
+  width: 100%;
+}
+
+.custom-calendar {
+  width: 100%;
+  border: none;
+  font-family: inherit;
+}
+
+.custom-calendar .react-calendar__navigation {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.custom-calendar .react-calendar__navigation button {
+  min-width: 44px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  padding: 0.5rem;
+  margin: 0 0.25rem;
+  transition: all 0.2s;
+}
+
+.custom-calendar .react-calendar__navigation button:hover {
+  background: #B76E79;
+  color: white;
+}
+
+.custom-calendar .react-calendar__navigation button:disabled {
+  background: #f3f4f6;
+  opacity: 0.5;
+}
+
+.custom-calendar .react-calendar__month-view__weekdays {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.custom-calendar .react-calendar__month-view__weekdays__weekday {
+  padding: 0.5rem;
+}
+
+.custom-calendar .react-calendar__month-view__days__day {
+  padding: 0.75rem 0.5rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.custom-calendar .react-calendar__month-view__days__day:hover {
+  background: #f3f4f6;
+}
+
+.custom-calendar .react-calendar__tile--active {
+  background: #B76E79 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.custom-calendar .react-calendar__tile--active:hover {
+  background: #a05d6a !important;
+}
+
+.custom-calendar .react-calendar__tile--now {
+  background: #fef3c7;
+  font-weight: 600;
+  color: #92400e;
+}
+
+.custom-calendar .react-calendar__tile--now:hover {
+  background: #fde68a;
+}
+
+.custom-calendar .react-calendar__month-view__days__day--neighboringMonth {
+  color: #d1d5db;
+}
+
+.custom-calendar .has-appointments {
+  background: #fce7f3;
+  font-weight: 600;
+}
+
+.custom-calendar .has-appointments:hover {
+  background: #fbcfe8;
+}
+
+.custom-calendar abbr {
+  text-decoration: none;
 }
